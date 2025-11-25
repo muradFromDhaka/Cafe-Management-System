@@ -1,0 +1,85 @@
+
+<div class="manu-form-wrapper">
+<a routerLink="/menu" routerLinkActive="active" class="add-menu-btn">Back to Menu</a>
+  <h2>{{ id ? 'Edit Menu' : 'Add New Menu' }}</h2>
+  <form [formGroup]="menuForm" (ngSubmit)="onSubmit()">
+
+    <!-- Name -->
+    <div class="form-group">
+      <label for="name">Name <span>*</span></label>
+      <input id="name" type="text" formControlName="name" placeholder="Enter menu name" />
+      <small *ngIf="menuForm.get('name')?.touched && menuForm.get('name')?.invalid">Name is required</small>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description <span>*</span></label>
+      <textarea id="description" formControlName="description" placeholder="Enter menu description"></textarea>
+      <small *ngIf="menuForm.get('description')?.touched && menuForm.get('description')?.invalid">Description is required</small>
+    </div>
+
+    <!-- Price -->
+    <div class="form-group">
+      <label for="price">Price (৳) <span>*</span></label>
+      <input id="price" type="number" formControlName="price" min="0" />
+      <small *ngIf="menuForm.get('price')?.touched && menuForm.get('price')?.invalid">Enter valid price</small>
+    </div>
+
+    <!-- Category -->
+    <div class="form-group">
+      <label for="category">Category <span>*</span></label>
+      <input id="category" type="text" formControlName="category" placeholder="Enter category" />
+      <small *ngIf="menuForm.get('category')?.touched && menuForm.get('category')?.invalid">Category is required</small>
+    </div>
+
+    <!-- Image URL -->
+    <div class="form-group">
+      <label for="image">Image URL <span>*</span></label>
+      <input id="image" type="text" formControlName="image" placeholder="Enter image URL" />
+      <small *ngIf="menuForm.get('image')?.touched && menuForm.get('image')?.invalid">Image URL is required</small>
+    </div>
+
+    <!-- Calories -->
+    <div class="form-group">
+      <label for="calories">Calories</label>
+      <input id="calories" type="number" formControlName="calories" min="0" />
+    </div>
+
+    <!-- Preparation Time -->
+    <div class="form-group">
+      <label for="prepTime">Preparation Time (minutes)</label>
+      <input id="prepTime" type="number" formControlName="prepTime" min="0" />
+    </div>
+
+    <!-- Ingredients -->
+    <div class="form-group">
+      <label>Ingredients</label>
+      <div class="ingredients-list">
+        <div class="ingredient-item" *ngFor="let ing of menuForm.get('ingredients')?.value; let i = index">
+          <input type="text" [value]="ing" readonly />
+          <!-- <button type="button" class="remove-btn" (click)="removeIngredient(i)">×</button> -->
+        </div>
+        <div class="ingredient-add">
+          <input #newIngredient type="text" placeholder="Add ingredient" />
+          <!-- <button type="button" (click)="addIngredient(newIngredient.value); newIngredient.value=''">Add</button> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Availability -->
+    <div class="form-group toggle-group">
+      <label>
+        <input type="checkbox" formControlName="available" />
+        Available
+      </label>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-actions">
+      <button type="submit" class="btn primary">{{ id ? 'Update Menu' : 'Add Menu' }}</button>
+      <button type="button" class="btn outline" (click)="menuForm.reset({ available: true })">Reset</button>
+    </div>
+
+  </form>
+</div>
+

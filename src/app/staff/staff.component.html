@@ -1,0 +1,306 @@
+<section class="content">
+  <!-- Header Section -->
+  <div class="content-header">
+    <div class="header-info">
+      <div class="header-icon">
+        <img src="https://img.icons8.com/color/48/000000/conference.png" alt="Staff" class="header-img">
+      </div>
+      <div>
+        <h2>Staff Management</h2>
+        <p>Manage your cafe team members, roles, and schedules efficiently</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" (click)="addStaff()">
+      <img src="https://img.icons8.com/ios/50/000000/plus--v1.png" alt="Add" class="btn-icon">
+      Add New Staff
+    </button>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-cards">
+    <div class="stat-card total-staff">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/conference.png" alt="Total Staff">
+      </div>
+      <div class="stat-info">
+        <h3>Total Staff</h3>
+        <p class="stat-value">{{ staffList.length }}</p>
+        <span class="stat-change">Team members</span>
+      </div>
+    </div>
+    <div class="stat-card baristas">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/barista.png" alt="Baristas">
+      </div>
+      <div class="stat-info">
+        <h3>Baristas</h3>
+        <p class="stat-value">{{ getRoleCount('Barista') }}</p>
+        <span class="stat-change">Coffee experts</span>
+      </div>
+    </div>
+    <div class="stat-card chefs">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/chef.png" alt="Chefs">
+      </div>
+      <div class="stat-info">
+        <h3>Chefs</h3>
+        <p class="stat-value">{{ getRoleCount('Chef') }}</p>
+        <span class="stat-change">Kitchen team</span>
+      </div>
+    </div>
+    <div class="stat-card managers">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/manager.png" alt="Managers">
+      </div>
+      <div class="stat-info">
+        <h3>Managers</h3>
+        <p class="stat-value">{{ getRoleCount('Manager') }}</p>
+        <span class="stat-change">Leadership team</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="filters-section">
+    <div class="search-box">
+      <img src="https://img.icons8.com/ios/50/000000/search--v1.png" alt="Search" class="search-icon">
+      <input 
+        type="text" 
+        placeholder="Search staff by name or role..." 
+        [(ngModel)]="searchTerm"
+        (input)="filterStaff()"
+        class="search-input">
+    </div>
+    
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let role of roleFilters"
+        [class.active]="roleFilter === role.value"
+        (click)="setRoleFilter(role.value)"
+        class="filter-btn">
+        <img [src]="role.icon" [alt]="role.label" class="filter-icon">
+        {{ role.label }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Staff Grid -->
+  <div class="staff-grid">
+    <div *ngFor="let staff of filteredStaff" class="staff-card">
+      <div class="staff-header">
+        <div class="staff-avatar">
+          <img [src]="getStaffAvatar(staff.name)" [alt]="staff.name" class="avatar-img">
+          <div class="status-indicator" [class]="getStaffStatus(staff.id)"></div>
+        </div>
+        <div class="staff-basic-info">
+          <h3 class="staff-name">{{ staff.name }}</h3>
+          <p class="staff-id">ID: #{{ staff.id }}</p>
+        </div>
+      </div>
+
+      <div class="staff-details">
+        <div class="detail-item">
+          <img src="https://img.icons8.com/color/24/000000/user-credentials.png" alt="Role" class="detail-icon">
+          <div class="detail-content">
+            <span class="detail-label">Role</span>
+            <span [class]="'role-badge role-' + staff.role.toLowerCase()">
+              {{ staff.role }}
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <img src="https://img.icons8.com/color/24/000000/clock.png" alt="Shift" class="detail-icon">
+          <div class="detail-content">
+            <span class="detail-label">Current Shift</span>
+            <span class="shift-info">{{ getCurrentShift(staff.id) }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <img src="https://img.icons8.com/color/24/000000/phone.png" alt="Contact" class="detail-icon">
+          <div class="detail-content">
+            <span class="detail-label">Contact</span>
+            <span class="contact-info">{{ getStaffContact(staff.id) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="performance-metrics">
+        <div class="metric">
+          <span class="metric-value">{{ getPerformanceRating(staff.id) }}/5</span>
+          <span class="metric-label">Rating</span>
+          <div class="rating-stars">
+            <span *ngFor="let star of getStarArray(getPerformanceRating(staff.id))" 
+                  [class]="'star ' + (star <= getPerformanceRating(staff.id) ? 'filled' : 'empty')">
+              ★
+            </span>
+          </div>
+        </div>
+        <div class="metric">
+          <span class="metric-value">{{ getHoursWorked(staff.id) }}</span>
+          <span class="metric-label">Hours/Wk</span>
+        </div>
+      </div>
+
+      <div class="staff-actions">
+        <button class="btn-action schedule" (click)="viewSchedule(staff)" title="View Schedule">
+          <img src="https://img.icons8.com/color/24/000000/calendar.png" alt="Schedule">
+          Schedule
+        </button>
+        <button class="btn-action edit" (click)="editStaff(staff)" title="Edit Staff">
+          <img src="https://img.icons8.com/ios/50/000000/edit--v1.png" alt="Edit">
+          Edit
+        </button>
+        <button class="btn-action more" (click)="showMoreActions(staff)" title="More Actions">
+          <img src="https://img.icons8.com/ios/50/000000/more.png" alt="More">
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredStaff.length === 0" class="empty-staff">
+      <img src="https://img.icons8.com/color/96/000000/conference.png" alt="No Staff" class="empty-img">
+      <h3>No Staff Members Found</h3>
+      <p>Try adjusting your search or add new staff members</p>
+      <button class="btn btn-primary" (click)="addStaff()">
+        <img src="https://img.icons8.com/ios/50/000000/plus--v1.png" alt="Add" class="btn-icon">
+        Add First Staff Member
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h3>Team Management</h3>
+    <div class="action-buttons">
+      <button class="action-btn add-staff" (click)="addStaff()">
+        <img src="https://img.icons8.com/color/48/000000/add-user-male.png" alt="Add Staff">
+        <span>Add New Staff</span>
+      </button>
+      <button class="action-btn schedule" (click)="manageSchedule()">
+        <img src="https://img.icons8.com/color/48/000000/calendar.png" alt="Schedule">
+        <span>Manage Schedule</span>
+      </button>
+      <button class="action-btn payroll" (click)="processPayroll()">
+        <img src="https://img.icons8.com/color/48/000000/money-bag.png" alt="Payroll">
+        <span>Process Payroll</span>
+      </button>
+      <button class="action-btn reports" (click)="generateReports()">
+        <img src="https://img.icons8.com/color/48/000000/report.png" alt="Reports">
+        <span>Staff Reports</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="staff-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=40&h=40&fit=crop" alt="Cafe Logo">
+          <span class="cafe-name">Brew & Bites Cafe</span>
+        </div>
+        <p class="footer-description">Efficient staff management system for optimal team performance and scheduling.</p>
+        <div class="system-stats">
+          <div class="system-stat">
+            <span class="stat-number">{{ staffList.length }}</span>
+            <span class="stat-label">Total Staff</span>
+          </div>
+          <div class="system-stat">
+            <span class="stat-number">{{ getOnDutyCount() }}</span>
+            <span class="stat-label">On Duty</span>
+          </div>
+          <div class="system-stat">
+            <span class="stat-number">{{ getRoleCount('Barista') }}</span>
+            <span class="stat-label">Baristas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Staff Roles</h4>
+        <ul class="footer-links">
+          <li>
+            <span class="role-indicator barista"></span>
+            <span>Baristas: {{ getRoleCount('Barista') }}</span>
+          </li>
+          <li>
+            <span class="role-indicator chef"></span>
+            <span>Chefs: {{ getRoleCount('Chef') }}</span>
+          </li>
+          <li>
+            <span class="role-indicator manager"></span>
+            <span>Managers: {{ getRoleCount('Manager') }}</span>
+          </li>
+          <li>
+            <span class="role-indicator waiter"></span>
+            <span>Waiters: {{ getRoleCount('Waiter') }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <div class="quick-links">
+          <button class="quick-link-btn" (click)="viewAllSchedules()">
+            <img src="https://img.icons8.com/color/24/000000/calendar.png" alt="Schedules">
+            View All Schedules
+          </button>
+          <button class="quick-link-btn" (click)="viewTimeSheets()">
+            <img src="https://img.icons8.com/color/24/000000/time-sheet.png" alt="Time Sheets">
+            Time Sheets
+          </button>
+          <button class="quick-link-btn" (click)="viewPerformance()">
+            <img src="https://img.icons8.com/color/24/000000/performance.png" alt="Performance">
+            Performance Reviews
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Support</h4>
+        <div class="support-info">
+          <div class="support-item">
+            <img src="https://img.icons8.com/color/24/000000/headset.png" alt="HR Support">
+            <div>
+              <strong>HR Support</strong>
+              <span>Ext. 201</span>
+            </div>
+          </div>
+          <div class="support-item">
+            <img src="https://img.icons8.com/color/24/000000/payroll.png" alt="Payroll">
+            <div>
+              <strong>Payroll Help</strong>
+              <span>Ext. 202</span>
+            </div>
+          </div>
+          <div class="support-item">
+            <img src="https://img.icons8.com/color/24/000000/training.png" alt="Training">
+            <div>
+              <strong>Training</strong>
+              <span>Ext. 203</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="system-info">
+          <span class="system-status">
+            <span class="status-dot online"></span>
+            Staff Management System • {{ currentTime | date:'medium' }}
+          </span>
+        </div>
+        <div class="footer-bottom-links">
+          <span>&copy; 2024 Brew & Bites Cafe</span>
+          <a href="javascript:void(0)" (click)="openHRPortal()">HR Portal</a>
+          <a href="javascript:void(0)" (click)="openTraining()">Training</a>
+          <a href="javascript:void(0)" (click)="openHelp()">Help Center</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>

@@ -1,0 +1,479 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="welcome-section">
+        <h1 class="dashboard-title">Welcome back, Sarah! 👋</h1>
+        <p class="dashboard-subtitle">Here's what's happening at your cafe today</p>
+        <div class="current-time">
+          <img src="https://img.icons8.com/color/24/000000/clock--v1.png" alt="Time" class="time-icon">
+          <span>{{ currentTime | date:'EEEE, MMMM d, y • h:mm a' }}</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="header-stat">
+          <span class="header-stat-value">{{ getTodayOrders() }}</span>
+          <span class="header-stat-label">Orders Today</span>
+        </div>
+        <div class="header-stat">
+          <span class="header-stat-value">{{ getTodayRevenue() | currency }}</span>
+          <span class="header-stat-label">Revenue</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-image">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&h=200&fit=crop" alt="Cafe Overview">
+      <div class="header-overlay">
+        <span class="cafe-status">🟢 Currently Open</span>
+        <span class="customer-count">👥 {{ getCurrentCustomers() }} customers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h3 class="actions-title">Quick Actions</h3>
+    <div class="action-buttons">
+      <button class="action-btn new-order" (click)="createNewOrder()">
+        <div class="action-icon">
+          <img src="https://img.icons8.com/color/48/000000/add-shopping-cart.png" alt="New Order">
+        </div>
+        <span class="action-text">New Order</span>
+      </button>
+      <button class="action-btn manage-menu" (click)="navigateToMenu()">
+        <div class="action-icon">
+          <img src="https://img.icons8.com/color/48/000000/menu.png" alt="Manage Menu">
+        </div>
+        <span class="action-text">Manage Menu</span>
+      </button>
+      <button class="action-btn view-reports" (click)="viewReports()">
+        <div class="action-icon">
+          <img src="https://img.icons8.com/color/48/000000/statistics.png" alt="Reports">
+        </div>
+        <span class="action-text">View Reports</span>
+      </button>
+      <button class="action-btn staff-schedule" (click)="viewStaffSchedule()">
+        <div class="action-icon">
+          <img src="https://img.icons8.com/color/48/000000/schedule.png" alt="Schedule">
+        </div>
+        <span class="action-text">Staff Schedule</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card revenue">
+      <div class="stat-header">
+        <h3 class="stat-title">Today's Revenue</h3>
+        <div class="stat-trend positive">
+          <img src="https://img.icons8.com/color/24/000000/up-right-arrow.png" alt="Up">
+          +12%
+        </div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/color/48/000000/money-bag.png" alt="Revenue">
+        </div>
+        <div class="stat-main">
+          <p class="stat-value">$1,247.50</p>
+          <span class="stat-change">vs $1,114.20 yesterday</span>
+        </div>
+      </div>
+      <div class="stat-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 75%"></div>
+        </div>
+        <span class="progress-text">75% of daily goal</span>
+      </div>
+    </div>
+
+    <div class="stat-card orders">
+      <div class="stat-header">
+        <h3 class="stat-title">Active Orders</h3>
+        <div class="stat-badge urgent">3 Urgent</div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/color/48/000000/order-delivered.png" alt="Orders">
+        </div>
+        <div class="stat-main">
+          <p class="stat-value">8</p>
+          <span class="stat-change">{{ getPendingOrders() }} pending preparation</span>
+        </div>
+      </div>
+      <div class="order-breakdown">
+        <div class="breakdown-item">
+          <span class="breakdown-dot preparing"></span>
+          <span>5 Preparing</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="breakdown-dot ready"></span>
+          <span>2 Ready</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="breakdown-dot completed"></span>
+          <span>1 Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card customers">
+      <div class="stat-header">
+        <h3 class="stat-title">Today's Customers</h3>
+        <div class="stat-trend positive">
+          <img src="https://img.icons8.com/color/24/000000/up-right-arrow.png" alt="Up">
+          +8%
+        </div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/color/48/000000/conference.png" alt="Customers">
+        </div>
+        <div class="stat-main">
+          <p class="stat-value">42</p>
+          <span class="stat-change">vs 39 yesterday</span>
+        </div>
+      </div>
+      <div class="customer-metrics">
+        <div class="metric">
+          <span class="metric-value">28</span>
+          <span class="metric-label">New</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">14</span>
+          <span class="metric-label">Returning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card inventory">
+      <div class="stat-header">
+        <h3 class="stat-title">Inventory Alert</h3>
+        <div class="stat-badge warning">Attention</div>
+      </div>
+      <div class="stat-content">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/color/48/000000/low-connection.png" alt="Inventory">
+        </div>
+        <div class="stat-main">
+          <p class="stat-value">5</p>
+          <span class="stat-change">low stock items</span>
+        </div>
+      </div>
+      <div class="inventory-alerts">
+        <div class="alert-item critical">
+          <span>🥛 Milk - 2 units left</span>
+        </div>
+        <div class="alert-item warning">
+          <span>☕ Coffee Beans - 5 units left</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts and Recent Activity -->
+  <div class="content-grid">
+    <!-- Revenue Chart -->
+    <div class="chart-section">
+      <div class="section-header">
+        <h2>Revenue Overview</h2>
+        <div class="section-actions">
+          <select class="time-filter" (change)="onTimeFilterChange($event)">
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+          <button class="btn-refresh" (click)="refreshData()">
+            <img src="https://img.icons8.com/ios/50/000000/refresh--v1.png" alt="Refresh">
+          </button>
+        </div>
+      </div>
+      <div class="chart-container">
+        <div class="chart-placeholder">
+          <div class="chart-bars">
+            <div class="bar" style="height: 60%">
+              <span class="bar-value">$980</span>
+              <span class="bar-label">Mon</span>
+            </div>
+            <div class="bar" style="height: 80%">
+              <span class="bar-value">$1,240</span>
+              <span class="bar-label">Tue</span>
+            </div>
+            <div class="bar" style="height: 45%">
+              <span class="bar-value">$720</span>
+              <span class="bar-label">Wed</span>
+            </div>
+            <div class="bar" style="height: 90%">
+              <span class="bar-value">$1,480</span>
+              <span class="bar-label">Thu</span>
+            </div>
+            <div class="bar" style="height: 75%">
+              <span class="bar-value">$1,120</span>
+              <span class="bar-label">Fri</span>
+            </div>
+            <div class="bar" style="height: 85%">
+              <span class="bar-value">$1,350</span>
+              <span class="bar-label">Sat</span>
+            </div>
+            <div class="bar" style="height: 70%">
+              <span class="bar-value">$1,050</span>
+              <span class="bar-label">Sun</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-summary">
+          <div class="summary-item">
+            <span class="summary-label">Weekly Total</span>
+            <span class="summary-value">$7,940</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Average Daily</span>
+            <span class="summary-value">$1,134</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="orders-section">
+      <div class="section-header">
+        <h2>Recent Orders</h2>
+        <a routerLink="/orders" class="view-all">
+          View All
+          <img src="https://img.icons8.com/ios/50/000000/chevron-right.png" alt="View All">
+        </a>
+      </div>
+      <div class="orders-list">
+        <div class="order-item" *ngFor="let order of recentOrders" [class]="'status-' + order.status">
+          <div class="order-avatar">
+            <img [src]="order.customerAvatar" [alt]="order.customerName">
+          </div>
+          <div class="order-details">
+            <h4 class="order-id">#{{ order.id }}</h4>
+            <p class="order-items">{{ order.items }}</p>
+            <div class="order-meta">
+              <span class="order-time">{{ order.time }}</span>
+              <span class="order-amount">{{ order.amount | currency }}</span>
+            </div>
+          </div>
+          <div class="order-status">
+            <span [class]="'status-badge ' + order.status">{{ order.status | titlecase }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="orders-footer">
+        <button class="btn-quick-action" (click)="quickAction('print')">
+          <img src="https://img.icons8.com/ios/50/000000/print.png" alt="Print">
+          Print All
+        </button>
+        <button class="btn-quick-action" (click)="quickAction('kitchen')">
+          <img src="https://img.icons8.com/color/48/000000/kitchen.png" alt="Kitchen">
+          Kitchen View
+        </button>
+      </div>
+    </div>
+
+    <!-- Popular Items -->
+    <div class="popular-section">
+      <div class="section-header">
+        <h2>Popular Items</h2>
+        <span class="section-badge">Today</span>
+      </div>
+      <div class="popular-items">
+        <div class="popular-item" *ngFor="let item of popularItems; let i = index" [class]="'rank-' + (i + 1)">
+          <div class="item-rank">
+            <span class="rank-number">{{ i + 1 }}</span>
+          </div>
+          <img [src]="item.image" [alt]="item.name" class="item-image">
+          <div class="item-info">
+            <h4 class="item-name">{{ item.name }}</h4>
+            <p class="item-sales">{{ item.sales }} sold</p>
+            <div class="item-revenue">
+              <span class="revenue-amount">{{ item.revenue | currency }}</span>
+              <span class="revenue-percent">{{ item.percentage }}% of sales</span>
+            </div>
+          </div>
+          <div class="item-trend" [class]="item.trend">
+            <img [src]="getTrendIcon(item.trend)" [alt]="item.trend">
+          </div>
+        </div>
+      </div>
+      <div class="popular-summary">
+        <div class="summary-stat">
+          <span class="stat-value">{{ getTotalSales() }}</span>
+          <span class="stat-label">Total Items Sold</span>
+        </div>
+        <div class="summary-stat">
+          <span class="stat-value">{{ getTopSeller() }}</span>
+          <span class="stat-label">Top Seller</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Staff Activity -->
+    <div class="staff-section">
+      <div class="section-header">
+        <h2>Staff On Duty</h2>
+        <span class="online-count">{{ getOnlineStaff() }} Online</span>
+      </div>
+      <div class="staff-list">
+        <div class="staff-member" *ngFor="let staff of staffMembers">
+          <div class="staff-avatar">
+            <img [src]="staff.avatar" [alt]="staff.name">
+            <span class="status-indicator" [class]="staff.status"></span>
+          </div>
+          <div class="staff-info">
+            <h4 class="staff-name">{{ staff.name }}</h4>
+            <p class="staff-role">{{ staff.role }}</p>
+            <div class="staff-metrics">
+              <span class="metric">Orders: {{ staff.orders }}</span>
+              <span class="metric">Since: {{ staff.startTime }}</span>
+            </div>
+          </div>
+          <div class="staff-actions">
+            <button class="btn-staff-action" (click)="contactStaff(staff)">
+              <img src="https://img.icons8.com/ios/50/000000/phone.png" alt="Contact">
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="staff-summary">
+        <div class="summary-item">
+          <span class="summary-label">Total Staff</span>
+          <span class="summary-value">{{ staffMembers.length }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Next Shift</span>
+          <span class="summary-value">2:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="dashboard-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=40&h=40&fit=crop" alt="Cafe Logo">
+          <div class="footer-brand">
+            <span class="cafe-name">Brew & Bites Cafe</span>
+            <span class="cafe-tagline">Serving perfection since 2015</span>
+          </div>
+        </div>
+        <p class="footer-description">Your daily escape for the finest coffee and delicious food. Experience the perfect blend of taste and comfort.</p>
+        <div class="footer-stats">
+          <div class="footer-stat">
+            <span class="stat-icon">☕</span>
+            <div>
+              <span class="stat-number">15K+</span>
+              <span class="stat-label">Cups Served</span>
+            </div>
+          </div>
+          <div class="footer-stat">
+            <span class="stat-icon">⭐</span>
+            <div>
+              <span class="stat-number">4.8</span>
+              <span class="stat-label">Customer Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Access</h4>
+        <ul class="footer-links">
+          <li><a routerLink="/menu" class="footer-link">
+            <img src="https://img.icons8.com/color/24/000000/menu.png" alt="Menu">
+            Our Menu
+          </a></li>
+          <li><a routerLink="/orders" class="footer-link">
+            <img src="https://img.icons8.com/color/24/000000/order-delivered.png" alt="Orders">
+            Order Management
+          </a></li>
+          <li><a routerLink="/inventory" class="footer-link">
+            <img src="https://img.icons8.com/color/24/000000/inventory.png" alt="Inventory">
+            Inventory Control
+          </a></li>
+          <li><a routerLink="/staff" class="footer-link">
+            <img src="https://img.icons8.com/color/24/000000/conference.png" alt="Staff">
+            Staff Management
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact & Support</h4>
+        <div class="contact-info">
+          <div class="contact-item">
+            <img src="https://img.icons8.com/color/24/000000/address.png" alt="Location">
+            <div>
+              <strong>Visit Us</strong>
+              <span>123 Coffee Street, Downtown</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <img src="https://img.icons8.com/color/24/000000/phone.png" alt="Phone">
+            <div>
+              <strong>Call Us</strong>
+              <span>+1 (555) 123-4567</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <img src="https://img.icons8.com/color/24/000000/email.png" alt="Email">
+            <div>
+              <strong>Email Us</strong>
+              <span>hello@brewbites.com</span>
+            </div>
+          </div>
+        </div>
+        <div class="emergency-contact">
+          <button class="btn-emergency" (click)="emergencyContact()">
+            <img src="https://img.icons8.com/color/24/000000/headset.png" alt="Support">
+            Emergency Support
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Business Hours</h4>
+        <div class="business-hours">
+          <div class="hour-item current">
+            <span class="day">Monday - Friday</span>
+            <span class="time">7:00 AM - 9:00 PM</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">Saturday</span>
+            <span class="time">8:00 AM - 10:00 PM</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">Sunday</span>
+            <span class="time">8:00 AM - 8:00 PM</span>
+          </div>
+        </div>
+        <div class="next-closing">
+          <img src="https://img.icons8.com/color/24/000000/clock--v1.png" alt="Clock">
+          <span>Closes in 4 hours 23 minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="system-status">
+          <span class="status-dot online"></span>
+          <span>System Online • Last sync: {{ currentTime | date:'shortTime' }}</span>
+        </div>
+        <div class="footer-bottom-links">
+          <span>&copy; 2024 Brew & Bites Cafe. Crafted with ❤️</span>
+          <div class="legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

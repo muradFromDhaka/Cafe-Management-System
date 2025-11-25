@@ -1,0 +1,403 @@
+{
+  "productMenu": [
+    {
+      "id": "1",
+      "name": "Cappuccino",
+      "description": "Creamy espresso coffee with steamed milk and foam.",
+      "price": 180,
+      "category": "Beverage",
+      "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+      "calories": 120,
+      "prepTime": 5,
+      "ingredients": [
+        "Espresso",
+        "Milk",
+        "Foam"
+      ],
+      "available": true
+    },
+    {
+      "id": "2",
+      "name": "Chicken Burger",
+      "description": "Juicy grilled chicken burger with lettuce and cheese.",
+      "price": 250,
+      "category": "Fast Food",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8DWGbotK7juH4fK_6wlqd0hNla-3MqZfgFg&s",
+      "calories": 350,
+      "prepTime": 10,
+      "ingredients": [
+        "Chicken",
+        "Bun",
+        "Lettuce",
+        "Cheese",
+        "Sauce"
+      ],
+      "available": true
+    },
+    {
+      "id": "3",
+      "name": "Margherita Pizza",
+      "description": "Classic cheese pizza with tomato sauce and basil.",
+      "price": 550,
+      "category": "Pizza",
+      "image": "https://t4.ftcdn.net/jpg/14/98/97/09/360_F_1498970932_83Am9sNy1UBrYhNdlbzPTpZNqlTNoMU9.jpg",
+      "calories": 700,
+      "prepTime": 20,
+      "ingredients": [
+        "Cheese",
+        "Tomato Sauce",
+        "Basil",
+        "Olive Oil"
+      ],
+      "available": true
+    },
+    {
+      "id": "4",
+      "name": "French Fries",
+      "description": "Crispy golden fries with light salt.",
+      "price": 120,
+      "category": "Snacks",
+      "image": "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5",
+      "calories": 300,
+      "prepTime": 7,
+      "ingredients": [
+        "Potato",
+        "Salt",
+        "Oil"
+      ],
+      "available": true
+    },
+    {
+      "id": "5",
+      "name": "Strawberry Milkshake",
+      "description": "Fresh strawberry shake with vanilla ice cream.",
+      "price": 180,
+      "category": "Beverage",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGSt0jrv6nqfNZI7AqoNBdVipeCKyh_LRjPRqfnZH_kNK7ynC38CgHaP4mgdzrUTvUqGM&usqp=CAU",
+      "calories": 220,
+      "prepTime": 6,
+      "ingredients": [
+        "Strawberry",
+        "Milk",
+        "Sugar",
+        "Ice Cream"
+      ],
+      "available": false
+    },
+    {
+      "id": "6",
+      "name": "Iced Latte",
+      "description": "Chilled espresso with milk and ice.",
+      "price": 160,
+      "category": "Beverage",
+      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772",
+      "calories": 140,
+      "prepTime": 4,
+      "ingredients": [
+        "Espresso",
+        "Milk",
+        "Ice"
+      ],
+      "available": true
+    },
+    {
+      "id": "7",
+      "name": "Chocolate Muffin",
+      "description": "Soft and rich chocolate muffin.",
+      "price": 90,
+      "category": "Dessert",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnaReMCBlEjs8RUT-hgQanOJYblWgq3g8uKA&s",
+      "calories": 320,
+      "prepTime": 12,
+      "ingredients": [
+        "Flour",
+        "Cocoa",
+        "Sugar",
+        "Egg"
+      ],
+      "available": true
+    },
+    {
+      "id": "8",
+      "name": "Pepperoni Pizza",
+      "description": "Cheesy pizza topped with crispy pepperoni.",
+      "price": 650,
+      "category": "Pizza",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0MiAcVnAA6FkBOrTdCSY8PVYQB3-Xmz6-YJ7DMKW-9bHMGGvtss6RWltKTKOnHkE_AKk&usqp=CAU",
+      "calories": 800,
+      "prepTime": 22,
+      "ingredients": [
+        "Cheese",
+        "Pepperoni",
+        "Tomato Sauce"
+      ],
+      "available": true
+    },
+    {
+      "id": "9",
+      "name": "Garlic Bread",
+      "description": "Crispy garlic bread with herbs.",
+      "price": 120,
+      "category": "Snacks",
+      "image": "https://content3.jdmagicbox.com/v2/comp/delhi/l5/011pxx11.xx11.211113181513.r5l5/catalogue/burgerama-ghazipur-delhi-burger-delivery-restaurants-awo1dsucqj.jpg",
+      "calories": 250,
+      "prepTime": 8,
+      "ingredients": [
+        "Bread",
+        "Garlic",
+        "Butter"
+      ],
+      "available": true
+    },
+    {
+      "id": "10",
+      "name": "Hot Chocolate",
+      "description": "Warm chocolate drink topped with cream.",
+      "price": 150,
+      "category": "Beverage",
+      "image": "https://images.unsplash.com/photo-1542992015-4a0b729b1385",
+      "calories": 250,
+      "prepTime": 5,
+      "ingredients": [
+        "Milk",
+        "Cocoa",
+        "Sugar"
+      ],
+      "available": true
+    },
+    {
+      "id": "11",
+      "name": "Chicken Sandwich",
+      "description": "Grilled chicken sandwich with veggies.",
+      "price": 200,
+      "category": "Fast Food",
+      "image": "https://www.expertbakeryconsultant.com/upload/category/1672754722fast-food-restaurants.jpg",
+      "calories": 330,
+      "prepTime": 9,
+      "ingredients": [
+        "Chicken",
+        "Bread",
+        "Tomato",
+        "Lettuce"
+      ],
+      "available": true
+    },
+    {
+      "id": "12",
+      "name": "Cheesecake Slice",
+      "description": "Creamy cheesecake with biscuits base.",
+      "price": 220,
+      "category": "Dessert",
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587",
+      "calories": 450,
+      "prepTime": 3,
+      "ingredients": [
+        "Cream Cheese",
+        "Sugar",
+        "Biscuits"
+      ],
+      "available": true
+    },
+    {
+      "id": "13",
+      "name": "Cold Coffee",
+      "description": "Chilled whipped coffee drink.",
+      "price": 170,
+      "category": "Beverage",
+      "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348",
+      "calories": 180,
+      "prepTime": 6,
+      "ingredients": [
+        "Coffee",
+        "Milk",
+        "Sugar",
+        "Ice"
+      ],
+      "available": true
+    },
+    {
+      "name": "Cheese Burger",
+      "description": "Juicy beef patty with melted cheese, lettuce, and tomato.",
+      "price": 250,
+      "category": "Fast Food",
+      "image": "https://images.unsplash.com/photo-1550547660-d9450f859349",
+      "calories": 450,
+      "prepTime": 10,
+      "ingredients": [],
+      "available": true,
+      "id": "14"
+    },
+    {
+      "name": "Margherita Pizza",
+      "description": "Classic pizza topped with tomato sauce, mozzarella, and basil.",
+      "price": 320,
+      "category": "Pizza",
+      "image": "https://img.freepik.com/free-photo/top-view-fast-food-mix-mozzarella-sticks-club-sandwich-hamburger-mushroom-pizza-caesar-shrimp-salad-french-fries-ketchup-mayo-cheese-sauces-table_141793-3998.jpg?semt=ais_incoming&w=740&q=80",
+      "calories": 550,
+      "prepTime": 15,
+      "ingredients": [],
+      "available": true,
+      "id": "15"
+    },
+    {
+      "name": "Caesar Salad",
+      "description": "Fresh romaine lettuce with Caesar dressing, croutons, and parmesan.",
+      "price": 180,
+      "category": "Salad",
+      "image": "https://png.pngtree.com/thumb_back/fh260/background/20230706/pngtree-3d-rendered-cartoon-fast-food-for-a-restaurant-image_3804313.jpg",
+      "calories": 220,
+      "prepTime": 8,
+      "ingredients": [],
+      "available": true,
+      "id": "16"
+    },
+    {
+      "name": "Grilled Chicken Sandwich",
+      "description": "Grilled chicken breast with lettuce, tomato, and mayo in a bun.",
+      "price": 220,
+      "category": "Fast Food",
+      "image": "https://www.shutterstock.com/image-vector/burger-fast-food-cartoon-vector-260nw-189772865.jpg",
+      "calories": 400,
+      "prepTime": 12,
+      "ingredients": [],
+      "available": true,
+      "id": "18"
+    },
+    {
+      "name": "Veggie Wrap",
+      "description": "A healthy wrap filled with fresh vegetables and hummus.",
+      "price": 180,
+      "category": "Fast Food",
+      "image": "https://www.tasteofhome.com/wp-content/uploads/2023/08/Top-20-Soul-Food-Restaurants-13-The-Breakfast-Boys.jpg?fit=700,700",
+      "calories": 250,
+      "prepTime": 7,
+      "ingredients": [],
+      "available": true,
+      "id": "19"
+    },
+    {
+      "name": "Pasta Alfredo",
+      "description": "Creamy Alfredo pasta with parmesan and garlic.",
+      "price": 280,
+      "category": "Italian",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrY9f2eTNAOcMZLRuEhPs7UgwC-vsVvTpGZ_JgqVKvhKr4SdmitMllwwmq5kEkcaPjJjc&usqp=CAU",
+      "calories": 520,
+      "prepTime": 15,
+      "ingredients": [],
+      "available": true,
+      "id": "20"
+    },
+    {
+      "name": "Chocolate Brownie",
+      "description": "Rich and fudgy chocolate brownie served warm.",
+      "price": 120,
+      "category": "Dessert",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiAtT2OE62ecf3WSV0CwNOK2fETQUdTQsJ3zQE0lYyio10d92Ee8hTGI1a1uwBrbptyc4&usqp=CAU",
+      "calories": 350,
+      "prepTime": 12,
+      "ingredients": [],
+      "available": true,
+      "id": "21"
+    },
+    {
+      "id": "22",
+      "name": "Lemonade",
+      "description": "Refreshing homemade lemonade with a hint of mint.",
+      "price": 90,
+      "category": "Beverage",
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b",
+      "calories": 80,
+      "prepTime": 3,
+      "ingredients": [
+        "Lemon",
+        "Water",
+        "Sugar",
+        "Mint"
+      ],
+      "available": true
+    },
+    {
+      "id": "23",
+      "name": "Chicken Biryani",
+      "description": "Aromatic Indian rice dish with tender chicken pieces.",
+      "price": 350,
+      "category": "Main Course",
+      "image": "https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+      "calories": 650,
+      "prepTime": 25,
+      "ingredients": [
+        "Basmati Rice",
+        "Chicken",
+        "Spices",
+        "Yogurt",
+        "Onion"
+      ],
+      "available": true
+    },
+    {
+      "name": "French Fries",
+      "description": "Crispy golden french fries served with ketchup.",
+      "price": 100,
+      "category": "Fast Food",
+      "image": "https://media.istockphoto.com/id/1829241109/photo/enjoying-a-brunch-together.jpg?s=612x612&w=0&k=20&c=9awLLRMBLeiYsrXrkgzkoscVU_3RoVwl_HA-OT-srjQ=",
+      "calories": 300,
+      "prepTime": 5,
+      "ingredients": [],
+      "available": true,
+      "id": "24"
+    },
+    {
+      "name": "Greek Salad",
+      "description": "Fresh salad with feta cheese, olives, and cucumbers.",
+      "price": 200,
+      "category": "Salad",
+      "image": "https://cdn.prod.website-files.com/60414b21f1ffcdbb0d5ad688/65206c769c62b75fd6fd0c67_alex-haney-CAhjZmVk5H4-unsplash.jpg",
+      "calories": 180,
+      "prepTime": 7,
+      "ingredients": [],
+      "available": true,
+      "id": "25"
+    },
+    {
+      "id": "26",
+      "name": "Iced Tea",
+      "description": "Refreshing cold tea with lemon slices.",
+      "price": 80,
+      "category": "Beverage",
+      "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90",
+      "calories": 50,
+      "prepTime": 4,
+      "ingredients": [
+        "Tea",
+        "Lemon",
+        "Sugar",
+        "Ice"
+      ],
+      "available": true
+    },
+    {
+      "name": "Paneer Tikka",
+      "description": "Grilled paneer cubes marinated in spices and yogurt.",
+      "price": 250,
+      "category": "Indian",
+      "image": "https://static01.nyt.com/images/2024/04/10/multimedia/10best-restaurants-chicago13-hpqj/08best-restaurants-chicago13-hpqj-videoSixteenByNine3000.jpg",
+      "calories": 350,
+      "prepTime": 15,
+      "ingredients": [],
+      "available": true,
+      "id": "27"
+    },
+    {
+      "name": "Strawberry Smoothie",
+      "description": "Sweet strawberry smoothie with yogurt and honey.",
+      "price": 160,
+      "category": "Beverage",
+      "image": "https://c.ndtvimg.com/2024-01/ciruusv_indian-food_625x300_03_January_24.jpg?im=FeatureCrop,algorithm=dnn,width=545,height=307",
+      "calories": 190,
+      "prepTime": 5,
+      "ingredients": [],
+      "available": true,
+      "id": "28"
+    }
+  ]
+}

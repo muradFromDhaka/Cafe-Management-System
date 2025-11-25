@@ -1,0 +1,61 @@
+<div class="manu-list-wrapper">
+  <header class="list-header">
+    <h2>Menu</h2>
+    <p class="sub">Total items: {{ manuList?.length || 0 }}</p>
+  </header>
+
+  <div *ngIf="!manuList || manuList.length === 0" class="empty">
+    <p>No menu items yet. Add new items to show them here.</p>
+  </div>
+
+  <div class="grid" *ngIf="manuList && manuList.length">
+    <article class="card" *ngFor="let menu of manuList;">
+      <div class="card-media" [class.unavailable]="!menu.available">
+        <img
+          [src]="menu.image || 'assets/default-food.jpg'"
+          [alt]="menu.name"
+          loading="lazy"
+        />
+        <span class="badge category">{{ menu.category }}</span>
+        <span class="badge price">৳ {{ menu.price }}</span>
+        <span *ngIf="!menu.available" class="badge soldout">Unavailable</span>
+      </div>
+
+      <div class="card-body">
+        <div class="title-row">
+          <h3 class="name">{{ menu.name }}</h3>
+          <div class="meta">
+            <small *ngIf="menu.calories">{{ menu.calories }} kcal</small>
+            <small *ngIf="menu.prepTime">• {{ menu.prepTime }} min</small>
+          </div>
+        </div>
+
+        <p class="description">{{ menu.description || 'No description provided.' }}</p>
+
+        <!-- Ingredients -->
+        <div class="ingredients" *ngIf="menu.ingredients?.length">
+          <span class="ing-label">Ingredients:</span>
+          <ul>
+            <li *ngFor="let ing of menu.ingredients | slice:0:4">{{ ing }}</li>
+            <!-- <li *ngIf="menu.ingredients.length > 4">+{{ menu.ingredients.length - 4 }} more</li> -->
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <!-- View -->
+          <button class="btn small" [routerLink]="['/menu/view', menu.id]">View</button>
+
+          <!-- Edit -->
+          <button class="btn small outline" [routerLink]="['/menu/edit', menu.id]">
+            Edit
+          </button>
+
+          <!-- Delete -->
+          <button class="btn small danger" (click)="deleteMenu(menu.id)">
+            Delete
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<nav class="navbar">
+  <div class="nav-container">
+    
+    <div class="brand-section">
+      <div class="brand-logo">
+        <img src="https://img.icons8.com/color/48/000000/cafe.png" alt="Cafe Logo" class="logo-img">
+        <div class="brand-text">
+          <span class="brand-name">Cafe Manager</span>
+          <span class="brand-subtitle">Premium Cafe System</span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav-links" [class.mobile-open]="isMobileMenuOpen">
+      <li class="nav-item">
+        <a routerLink="/" routerLinkActive="active" (click)="closeMobileMenu()" class="nav-link">
+          <img src="https://img.icons8.com/color/24/000000/dashboard.png" class="nav-icon">
+          <span>Dashboard</span>
+          <span class="active-indicator"></span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a routerLink="/orders" routerLinkActive="active" (click)="closeMobileMenu()" class="nav-link">
+          <img src="https://img.icons8.com/color/24/000000/order-delivered.png" class="nav-icon">
+          <span>Orders</span>
+          <span class="order-badge" *ngIf="pendingOrdersCount > 0">{{ pendingOrdersCount }}</span>
+          <span class="active-indicator"></span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <button routerLink="/menu" routerLinkActive="active" class="nav-link btn-link">
+          Menu
+        </button>
+      </li>
+
+      <li class="nav-item">
+        <a routerLink="/inventory" routerLinkActive="active" (click)="closeMobileMenu()" class="nav-link">
+          <img src="https://img.icons8.com/color/24/000000/inventory.png" class="nav-icon">
+          <span>Inventory</span>
+          <span class="inventory-badge" *ngIf="lowStockCount > 0">{{ lowStockCount }}</span>
+          <span class="active-indicator"></span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="user-section">
+      <div class="nav-actions">
+        <button class="nav-action-btn" title="Notifications">
+          <img src="https://img.icons8.com/color/24/000000/appointment-reminders.png">
+          <span class="notification-badge" *ngIf="notificationCount > 0">{{ notificationCount }}</span>
+        </button>
+
+        <button class="nav-action-btn" title="Settings">
+          <img src="https://img.icons8.com/color/24/000000/settings.png">
+        </button>
+
+        <button class="nav-action-btn logout-btn" title="Logout" (click)="logout()">
+          <img src="https://img.icons8.com/color/24/000000/exit.png">
+        </button>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+  </div>
+
+  <div class="mobile-overlay" [class.active]="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+</nav>

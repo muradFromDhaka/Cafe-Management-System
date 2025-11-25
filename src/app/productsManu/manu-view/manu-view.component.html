@@ -1,0 +1,33 @@
+<div class="menu-view-wrapper" *ngIf="menuView">
+  <div class="card">
+    <div class="card-media" [class.unavailable]="!menuView.available">
+      <img [src]="menuView.image || 'assets/default-food.jpg'" [alt]="menuView.name" />
+      <span class="badge category">{{ menuView.category }}</span>
+      <span class="badge price">৳ {{ menuView.price | number:'1.0-2' }}</span>
+      <span *ngIf="!menuView.available" class="badge soldout">Unavailable</span>
+    </div>
+
+    <div class="card-body">
+      <h2 class="menu-name">{{ menuView.name }}</h2>
+
+      <div class="meta">
+        <small *ngIf="menuView.calories">{{ menuView.calories }} kcal</small>
+        <small *ngIf="menuView.prepTime">• {{ menuView.prepTime }} min</small>
+      </div>
+
+      <p class="description">{{ menuView.description }}</p>
+
+      <div class="ingredients" *ngIf="menuView.ingredients?.length">
+        <h4>Ingredients:</h4>
+        <ul>
+          <li *ngFor="let ing of menuView.ingredients">{{ ing }}</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn outline" routerLink="/menu/list">Back to List</button>
+      </div>
+    </div>
+  </div>
+</div>
+

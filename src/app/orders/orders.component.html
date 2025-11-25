@@ -1,0 +1,291 @@
+<section class="content">
+  <div class="content-header">
+    <div class="header-info">
+      <div class="header-icon">
+        <img src="https://img.icons8.com/color/48/000000/cafe.png" alt="Orders" class="header-img">
+      </div>
+      <div>
+        <h2>Orders Management</h2>
+        <p>Manage and track all customer orders efficiently</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" (click)="loadOrders()">
+      <img src="https://img.icons8.com/ios/50/000000/refresh--v1.png" alt="Refresh" class="btn-icon">
+      Refresh
+    </button>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-cards">
+    <div class="stat-card total-orders">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/statistics.png" alt="Total Orders">
+      </div>
+      <div class="stat-info">
+        <h3>Total Orders</h3>
+        <p class="stat-value">{{ getOrdersCount() }}</p>
+      </div>
+    </div>
+    <div class="stat-card total-revenue">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/money-bag.png" alt="Revenue">
+      </div>
+      <div class="stat-info">
+        <h3>Total Revenue</h3>
+        <p class="stat-value">${{ getTotalRevenue() | number:'1.2-2' }}</p>
+      </div>
+    </div>
+    <div class="stat-card pending-orders">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/time.png" alt="Pending">
+      </div>
+      <div class="stat-info">
+        <h3>Pending</h3>
+        <p class="stat-value">{{ getPendingOrdersCount() }}</p>
+      </div>
+    </div>
+    <div class="stat-card preparing-orders">
+      <div class="stat-icon">
+        <img src="https://img.icons8.com/color/48/000000/chef.png" alt="Preparing">
+      </div>
+      <div class="stat-info">
+        <h3>Preparing</h3>
+        <p class="stat-value">{{ getPreparingOrdersCount() }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters-section">
+    <div class="search-box">
+      <img src="https://img.icons8.com/ios/50/000000/search--v1.png" alt="Search" class="search-icon">
+      <input 
+        type="text" 
+        placeholder="Search orders by customer or items..." 
+        [(ngModel)]="searchTerm"
+        (input)="filterOrders()"
+        class="search-input">
+    </div>
+    
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let status of statusFilters"
+        [class.active]="statusFilter === status.value"
+        (click)="setStatusFilter(status.value)"
+        class="filter-btn">
+        <img [src]="status.icon" [alt]="status.label" class="filter-icon">
+        {{ status.label }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="orders-table-container">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Table</th>
+          <th>Total</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of filteredOrders" [class]="'order-row status-' + order.status">
+          <td class="order-id">
+            <img src="https://img.icons8.com/ios/50/000000/order-delivered.png" alt="Order" class="order-id-icon">
+            #{{ order.id }}
+          </td>
+          <td class="customer-name">
+            <div class="customer-avatar">
+              <img [src]="getCustomerAvatar(order.customerName)" [alt]="order.customerName" class="avatar-img">
+            </div>
+            {{ order.customerName }}
+          </td>
+          <td class="order-items">
+            <div class="items-preview">
+              <div class="item-icons">
+                <span *ngFor="let icon of getItemIcons(order.items)" class="item-icon">
+                  {{ icon }}
+                </span>
+              </div>
+              <span class="items-text">{{ order.items }}</span>
+            </div>
+          </td>
+          <td class="table-number">
+            <span *ngIf="order.tableNumber" class="table-badge">
+              <img src="https://img.icons8.com/ios/50/000000/table.png" alt="Table" class="badge-icon">
+              Table {{ order.tableNumber }}
+            </span>
+            <span *ngIf="!order.tableNumber" class="takeaway-badge">
+              <img src="https://img.icons8.com/ios/50/000000/takeaway-coffee.png" alt="Takeaway" class="badge-icon">
+              Takeaway
+            </span>
+          </td>
+          <td class="order-total">
+            <img src="https://img.icons8.com/ios/50/000000/us-dollar-circled--v1.png" alt="Dollar" class="currency-icon">
+            ${{ order.total | number:'1.2-2' }}
+          </td>
+          <td class="order-time">
+            <img src="https://img.icons8.com/ios/50/000000/clock--v1.png" alt="Time" class="time-icon">
+            {{ order.orderTime | date:'shortTime' }}
+          </td>
+          <td class="order-status">
+            <span [class]="'status-badge status-' + order.status">
+              <img [src]="getStatusIcon(order.status)" [alt]="order.status" class="status-icon">
+              {{ order.status | titlecase }}
+            </span>
+          </td>
+          <td class="order-actions">
+            <select 
+              [value]="order.status" 
+              (change)="onStatusChange(order, $any($event.target).value)"
+              class="status-select">
+              <option value="pending">Pending</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready</option>
+              <option value="completed">Completed</option>
+            </select>
+            <button class="btn-action view" title="View Details" (click)="viewOrderDetails(order)">
+              <img src="https://img.icons8.com/ios/50/000000/visible.png" alt="View">
+            </button>
+            <button class="btn-action edit" title="Edit Order" (click)="editOrder(order)">
+              <img src="https://img.icons8.com/ios/50/000000/edit--v1.png" alt="Edit">
+            </button>
+            <button class="btn-action print" title="Print Receipt" (click)="printReceipt(order)">
+              <img src="https://img.icons8.com/ios/50/000000/print.png" alt="Print">
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="filteredOrders.length === 0" class="no-orders">
+      <img src="https://img.icons8.com/color/96/000000/nothing-found.png" alt="No Orders" class="no-orders-img">
+      <h3>No orders found</h3>
+      <p>Try adjusting your search or filter criteria</p>
+      <button class="btn btn-secondary" (click)="createNewOrder()">
+        <img src="https://img.icons8.com/ios/50/000000/plus--v1.png" alt="Add" class="btn-icon">
+        Create New Order
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h3>Quick Actions</h3>
+    <div class="action-buttons">
+      <button class="action-btn new-order" (click)="createNewOrder()">
+        <img src="https://img.icons8.com/color/48/000000/add-shopping-cart.png" alt="New Order">
+        <span>New Order</span>
+      </button>
+      <button class="action-btn bulk-print" (click)="printAllOrders()">
+        <img src="https://img.icons8.com/color/48/000000/print.png" alt="Bulk Print">
+        <span>Print All</span>
+      </button>
+      <button class="action-btn export" (click)="exportOrders()">
+        <img src="https://img.icons8.com/color/48/000000/export-excel.png" alt="Export">
+        <span>Export Data</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="orders-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=40&h=40&fit=crop" alt="Cafe Logo">
+          <span class="cafe-name">Brew & Bites Cafe</span>
+        </div>
+        <p class="footer-description">Efficient order management system for seamless cafe operations and customer satisfaction.</p>
+        <div class="system-stats">
+          <div class="system-stat">
+            <span class="stat-number">{{ getOrdersCount() }}</span>
+            <span class="stat-label">Total Orders</span>
+          </div>
+          <div class="system-stat">
+            <span class="stat-number">{{ getPendingOrdersCount() }}</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Order Status</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" class="status-link pending" (click)="setStatusFilter('pending')">Pending Orders</a></li>
+          <li><a href="javascript:void(0)" class="status-link preparing" (click)="setStatusFilter('preparing')">Preparing Orders</a></li>
+          <li><a href="javascript:void(0)" class="status-link ready" (click)="setStatusFilter('ready')">Ready for Pickup</a></li>
+          <li><a href="javascript:void(0)" class="status-link completed" (click)="setStatusFilter('completed')">Completed Orders</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Support</h4>
+        <div class="support-info">
+          <div class="support-item">
+            <img src="https://img.icons8.com/color/24/000000/headset.png" alt="Support">
+            <div>
+              <strong>Order Support</strong>
+              <span>Ext. 101</span>
+            </div>
+          </div>
+          <div class="support-item">
+            <img src="https://img.icons8.com/color/24/000000/technical-support.png" alt="Technical">
+            <div>
+              <strong>Technical Help</strong>
+              <span>Ext. 102</span>
+            </div>
+          </div>
+          <div class="support-item">
+            <img src="https://img.icons8.com/color/24/000000/kitchen.png" alt="Kitchen">
+            <div>
+              <strong>Kitchen</strong>
+              <span>Ext. 103</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Reports</h4>
+        <div class="report-links">
+          <button class="report-btn" (click)="generateDailyReport()">
+            <img src="https://img.icons8.com/color/24/000000/daily-orders.png" alt="Daily Report">
+            Daily Summary
+          </button>
+          <button class="report-btn" (click)="generateSalesReport()">
+            <img src="https://img.icons8.com/color/24/000000/sales-performance.png" alt="Sales Report">
+            Sales Report
+          </button>
+          <button class="report-btn" (click)="viewKitchenQueue()">
+            <img src="https://img.icons8.com/color/24/000000/kitchen-ware.png" alt="Kitchen">
+            Kitchen Queue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="system-info">
+          <span class="system-status">
+            <span class="status-dot online"></span>
+            System Online • Last Updated: {{ currentTime | date:'shortTime' }}
+          </span>
+        </div>
+        <div class="footer-bottom-links">
+          <span>&copy; 2024 Brew & Bites Cafe POS</span>
+          <a href="javascript:void(0)" (click)="openHelpCenter()">Help Center</a>
+          <a href="javascript:void(0)" (click)="openSystemGuide()">System Guide</a>
+          <a href="javascript:void(0)" (click)="openFeedback()">Feedback</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>

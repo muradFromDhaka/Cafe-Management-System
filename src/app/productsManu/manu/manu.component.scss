@@ -1,0 +1,38 @@
+.add-menu-btn {
+  background: #ffcc66;
+  color: #1c1c1c;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 2px solid #ffcc66;
+  display: block;
+  width: max-content;
+  margin: 30px auto; /* centers horizontally */
+  text-align: center;
+  transition: 0.3s ease;
+  z-index: 999;
+
+  &:hover {
+    background: darkblue;
+    color: #ffcc66;
+    border-color: #ffcc66;
+    box-shadow: 0 4px 10px rgba(255, 204, 102, 0.4);
+    transform: translateY(-2px);
+  }
+
+  &.active {
+    background: #1c1c1c;
+    color: #ffcc66;
+    border-color: #ffcc66;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .add-menu-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}

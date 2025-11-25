@@ -1,0 +1,155 @@
+.manu-form-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+  h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    color: #333;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+
+      label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        span { color: red; }
+      }
+
+      input, textarea {
+        padding: 0.5rem;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        transition: border 0.2s;
+
+        &:focus {
+          border-color: #007bff;
+        }
+      }
+
+      small {
+        color: red;
+        margin-top: 0.25rem;
+      }
+
+      textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+    }
+
+    .ingredients-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .ingredient-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        input {
+          flex: 1;
+        }
+
+        .remove-btn {
+          background: red;
+          color: #fff;
+          border: none;
+          border-radius: 4px;
+          padding: 0 8px;
+          cursor: pointer;
+        }
+      }
+
+      .ingredient-add {
+        display: flex;
+        gap: 0.5rem;
+
+        input {
+          flex: 1;
+        }
+
+        button {
+          padding: 0.5rem 1rem;
+          background: #007bff;
+          color: #fff;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+
+          &:hover {
+            background: #0056b3;
+          }
+        }
+      }
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      margin: 1rem 0;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+
+        input {
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+
+      .btn {
+        padding: 0.6rem 1.2rem;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: 0.2s;
+
+        &.primary {
+          background: #007bff;
+          color: #fff;
+
+          &:hover {
+            background: #0056b3;
+          }
+        }
+
+        &.outline {
+          background: #fff;
+          border: 2px solid #007bff;
+          color: #007bff;
+
+          &:hover {
+            background: #007bff;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}
